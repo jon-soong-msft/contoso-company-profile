@@ -24,6 +24,7 @@
     "lead": "Contoso designs, secures and operates the IT that banks, public agencies and growing enterprises depend on, from the data centre to the cloud, around the clock.",
     "image": "assets/img/contoso-hq.webp",
     "imageAlt": "Contoso headquarters: a modern glass office tower at dusk",
+    "caption": "Contoso Tower, Kuala Lumpur",
     "highlights": ["ISO/IEC 27001 certified operations", "24/7 network and security operations centre", "99.95% availability SLA"]
   },
   "clients": ["Woodgrove Bank", "Fabrikam", "Northwind Traders", "Tailspin Toys", "Litware", "Adventure Works"],
@@ -115,6 +116,7 @@
   "overview": {
     "image": "assets/img/contoso-team.webp",
     "imageAlt": "Contoso consultants planning a project together in a bright office",
+    "caption": "Consultants at work in Contoso Tower, Kuala Lumpur",
     "text": "Contoso Technology Solutions is an IT solution provider headquartered in Kuala Lumpur. We combine consulting, engineering and managed services so clients have one partner from strategy to day-to-day operations."
   },
   "mission": "Help organisations run digital services that are secure, reliable and a pleasure to use.",

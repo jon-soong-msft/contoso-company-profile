@@ -57,11 +57,12 @@ test('current company locations are Kuala Lumpur and historical Jakarta referenc
   const site = JSON.parse(await readFile('src/data/site.json', 'utf8'));
   assert.equal(site.company.hq, 'Kuala Lumpur, Malaysia');
   assert.equal(site.company.address, 'Contoso Tower, 19th floor, Kuala Lumpur 52200, Malaysia');
-  assert.match(index, /IT Solution Provider &middot; Kuala Lumpur &middot; Surabaya &middot; Singapore/);
+  assert.ok(index.includes(`IT Solution Provider &middot; ${site.offices.map((office) => office.city).join(' &middot; ')}`));
   assert.match(index, /operations centre in Kuala Lumpur/);
-  assert.match(about, /Contoso Tower, Kuala Lumpur/);
+  assert.ok(about.includes(`<figcaption>${site.overview.caption}</figcaption>`));
   assert.match(about, /<h3>Kuala Lumpur<\/h3>\s*<p class="tag">Headquarters and Security Center<\/p>/);
   assert.match(contact, /Contoso Tower, 19th floor, Kuala Lumpur 52200, Malaysia/);
+  assert.ok(contact.includes(`<figcaption>${site.hero.caption}</figcaption>`));
   assert.match(contact, /Kuala Lumpur<\/strong> &middot; Headquarters and Security Center/);
   assert.match(contact, /Contoso Tower, 19th floor, Kuala Lumpur 52200/);
   assert.match(careers, /<strong>Location:<\/strong> Kuala Lumpur/);

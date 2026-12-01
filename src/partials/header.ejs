@@ -1,6 +1,6 @@
 <div class="topbar">
   <div class="container topbar-inner">
-    <span><%= site.company.descriptor %> &middot; Kuala Lumpur &middot; Surabaya &middot; Singapore</span>
+    <span><%= site.company.descriptor %><% site.offices.forEach(function (office) { %> &middot; <%= office.city %><% }) %></span>
     <a href="mailto:<%= site.company.serviceDesk %>">24/7 Service Desk: <%= site.company.serviceDesk %></a>
   </div>
 </div>
