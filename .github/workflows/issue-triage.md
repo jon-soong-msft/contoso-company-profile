@@ -1,6 +1,6 @@
 ---
 name: Issue triage
-description: Label new issues and suggest acceptance criteria and likely source files.
+description: Label new issues by type, priority and effort, and check they are ready to build.
 intent: Help maintainers turn new issues into clearly scoped, actionable requests.
 on:
   issues:
@@ -26,10 +26,23 @@ tools:
   cli-proxy: false
 safe-outputs:
   add-labels:
-    allowed: [bug, enhancement, documentation, question, content, design, security]
+    allowed:
+      - bug
+      - enhancement
+      - documentation
+      - question
+      - content
+      - design
+      - security
+      - "priority: high"
+      - "priority: medium"
+      - "priority: low"
+      - "effort: S"
+      - "effort: M"
+      - "effort: L"
     create-if-missing: true
     max: 1
-    max-labels: 3
+    max-labels: 5
     target: triggering
     pull-requests: false
   add-comment:
@@ -54,7 +67,7 @@ uncertainty in the single comment instead.
 
 ## Labels
 
-Choose 1 to 3 distinct, best-fitting labels from this list only:
+Choose 1 to 3 distinct, best-fitting type labels from this list only:
 
 - `bug`: existing behavior is broken.
 - `enhancement`: new functionality or an improvement.
@@ -64,10 +77,21 @@ Choose 1 to 3 distinct, best-fitting labels from this list only:
 - `design`: visual layout, styling, or accessibility.
 - `security`: a reported security concern.
 
+Unless the request is a pure `question`, also choose exactly one priority label
+and exactly one effort label:
+
+- Priority: `priority: high`, `priority: medium`, or `priority: low`. If the
+  issue cites a priority from its source ticket, use it unless the evidence
+  clearly contradicts it. Otherwise judge user impact and urgency.
+- Effort: `effort: S` (a few files, no new dependencies or pages), `effort: M`
+  (several files or a new component, still one pull request), or `effort: L`
+  (new pages, data models, or work that should be split).
+
 Read the repository labels, then submit exactly one add-labels safe output with
-the selected labels. The safe-output handler creates selected labels if missing.
-Keep existing labels; never remove labels or create names outside the allowlist.
-For an ambiguous request, prefer `question` rather than guessing extra labels.
+all selected labels (at most 5). The safe-output handler creates selected labels
+if missing. Keep existing labels; never remove labels or create names outside
+the allowlist. For an ambiguous request, prefer `question` rather than guessing
+extra labels.
 
 ## One friendly comment
 
@@ -79,12 +103,29 @@ pages are in `src/pages/`, reusable templates in `src/partials/`, content JSON i
 Submit exactly one add-comment safe output on the triggering issue, containing:
 
 1. A friendly thank-you and a short restatement of the request in your own words.
-2. A small checklist of proposed, observable acceptance criteria. Clearly mark
-   assumptions and include a focused clarification when details are missing.
-3. A "Likely files" list naming specific paths under `src/` and why each would
-   probably change. Verify existing paths; explicitly mark proposed new files.
-   If no source change is warranted (for example a pure question or developer
-   documentation request), say so rather than inventing affected source files.
+2. A "Triage" line naming the type, priority and effort labels, each with a
+   one-line reason.
+3. A "Definition of Ready" section that starts with a verdict: either
+   `✅ Ready to build` or `⚠️ Needs clarification`. Follow it with this short
+   checklist, checking only what the issue actually provides:
+   - Clear desired outcome.
+   - Testable acceptance criteria.
+   - Likely files verified against the default branch.
+   - Scope boundaries (out of scope) stated.
+   - No open questions blocking the work.
+   Use `⚠️ Needs clarification` when any item is unchecked, and name the gap.
+4. Acceptance criteria:
+   - If the issue already has an acceptance criteria section, do not propose a
+     new list. Assess the existing criteria: confirm which are testable and name
+     any gap or ambiguity in one short list.
+   - Otherwise, propose a small checklist of observable acceptance criteria.
+     Clearly mark assumptions and include a focused clarification when details
+     are missing.
+5. A "Likely files" list naming specific paths under `src/` and why each would
+   probably change. If the issue already lists files, verify each path exists
+   and add only missing ones. Explicitly mark proposed new files. If no source
+   change is warranted (for example a pure question or developer documentation
+   request), say so rather than inventing affected source files.
 
 Keep the comment concise and constructive. Put website content in JSON, not
 hard-coded templates; preserve escaped EJS output and accessible markup. Use
