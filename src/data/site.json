@@ -5,10 +5,10 @@
     "descriptor": "IT Solution Provider",
     "tagline": "End-to-end IT solutions that keep your business running, secure and ready for what comes next.",
     "founded": 1998,
-    "hq": "Jakarta, Indonesia",
+    "hq": "Kuala Lumpur, Malaysia",
     "email": "hello@contoso.com",
     "serviceDesk": "servicedesk@contoso.com",
-    "address": "Contoso Tower, 18th floor, Jakarta 10220, Indonesia"
+    "address": "Contoso Tower, 19th floor, Kuala Lumpur 52200, Malaysia"
   },
   "nav": [
     { "page": "index", "href": "index.html", "label": "Home" },
@@ -85,14 +85,14 @@
   ],
   "why": {
     "title": "One partner accountable for your IT, day and night",
-    "text": "Our network and security operations centre in Jakarta watches over client systems around the clock. When something needs attention, the engineers who designed your platform are the ones who fix it.",
+    "text": "Our network and security operations centre in Kuala Lumpur watches over client systems around the clock. When something needs attention, the engineers who designed your platform are the ones who fix it.",
     "image": "assets/img/contoso-noc.webp",
     "imageAlt": "Engineers monitoring dashboards in the Contoso network and security operations centre",
-    "caption": "Contoso NOC and SOC, Jakarta",
+    "caption": "Contoso NOC and SOC, Kuala Lumpur",
     "points": [
       { "title": "Certified people", "text": "Over 3,000 active cloud, security and networking certifications across our teams." },
       { "title": "Measurable service levels", "text": "Every engagement has SLAs, monthly reporting and an executive sponsor." },
-      { "title": "Local presence, regional scale", "text": "Teams in Jakarta, Surabaya and Singapore serving clients in nine countries." }
+      { "title": "Local presence, regional scale", "text": "Teams in Kuala Lumpur, Surabaya and Singapore serving clients in nine countries." }
     ]
   },
   "process": [
@@ -115,7 +115,7 @@
   "overview": {
     "image": "assets/img/contoso-team.webp",
     "imageAlt": "Contoso consultants planning a project together in a bright office",
-    "text": "Contoso Technology Solutions is an IT solution provider headquartered in Jakarta. We combine consulting, engineering and managed services so clients have one partner from strategy to day-to-day operations."
+    "text": "Contoso Technology Solutions is an IT solution provider headquartered in Kuala Lumpur. We combine consulting, engineering and managed services so clients have one partner from strategy to day-to-day operations."
   },
   "mission": "Help organisations run digital services that are secure, reliable and a pleasure to use.",
   "vision": "To be the most trusted IT partner in Southeast Asia.",
@@ -148,7 +148,7 @@
     { "name": "SOC 2 Type II", "text": "Independent controls report for managed services" }
   ],
   "offices": [
-    { "city": "Jakarta", "type": "Headquarters and NOC/SOC", "address": "Contoso Tower, 18th floor, Jakarta 10220" },
+    { "city": "Kuala Lumpur", "type": "Headquarters and Security Center", "address": "Contoso Tower, 19th floor, Kuala Lumpur 52200" },
     { "city": "Surabaya", "type": "Delivery centre and Data & AI studio", "address": "Contoso Hub, Surabaya 60271" },
     { "city": "Singapore", "type": "Regional office", "address": "1 Contoso Quay, Singapore 049315" }
   ],

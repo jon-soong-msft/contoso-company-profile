@@ -37,7 +37,7 @@ test('Careers page describes benefits, open roles and how to apply', () => {
   }
   assert.match(page, /<h2>Open roles<\/h2>/);
   for (const [title, location, team] of [
-    ['Cloud Engineer', 'Jakarta', 'Cloud &amp; Infrastructure'],
+    ['Cloud Engineer', 'Kuala Lumpur', 'Cloud &amp; Infrastructure'],
     ['Security Analyst', 'Surabaya', 'Cybersecurity'],
     ['Data Engineer', 'Singapore', 'Data &amp; AI']
   ]) {
@@ -47,6 +47,26 @@ test('Careers page describes benefits, open roles and how to apply', () => {
     assert.ok(card.includes(`<strong>Team:</strong> ${team}`));
   }
   assert.match(page, /<a class="btn btn-light" href="mailto:careers@contoso\.com">[^<]+<\/a>/);
+});
+
+test('current company locations are Kuala Lumpur and historical Jakarta references remain intact', async () => {
+  const index = html['index.html'];
+  const about = html['about.html'];
+  const contact = html['contact.html'];
+  const careers = html['careers.html'];
+  const site = JSON.parse(await readFile('src/data/site.json', 'utf8'));
+  assert.equal(site.company.hq, 'Kuala Lumpur, Malaysia');
+  assert.equal(site.company.address, 'Contoso Tower, 19th floor, Kuala Lumpur 52200, Malaysia');
+  assert.match(index, /IT Solution Provider &middot; Kuala Lumpur &middot; Surabaya &middot; Singapore/);
+  assert.match(index, /operations centre in Kuala Lumpur/);
+  assert.match(about, /Contoso Tower, Kuala Lumpur/);
+  assert.match(about, /<h3>Kuala Lumpur<\/h3>\s*<p class="tag">Headquarters and Security Center<\/p>/);
+  assert.match(contact, /Contoso Tower, 19th floor, Kuala Lumpur 52200, Malaysia/);
+  assert.match(contact, /Kuala Lumpur<\/strong> &middot; Headquarters and Security Center/);
+  assert.match(contact, /Contoso Tower, 19th floor, Kuala Lumpur 52200/);
+  assert.match(careers, /<strong>Location:<\/strong> Kuala Lumpur/);
+  assert.match(about, /From a three-person studio in Jakarta/);
+  assert.match(html['news.html'], /The 24\/7 security operations centre in Jakarta passed its yearly surveillance audit/);
 });
 
 test('Careers content is escaped when rendered', async () => {
