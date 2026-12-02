@@ -32,23 +32,30 @@
     "intro": "Explore opportunities across our teams and locations.",
     "locationLabel": "Location",
     "teamLabel": "Team",
+    "arrangementLabel": "Work arrangement",
+    "officeDaySingular": "office day per week",
+    "officeDayPlural": "office days per week",
     "roles": [
       {
         "title": "Cloud Engineer",
         "location": "Kuala Lumpur",
         "team": "Cloud & Infrastructure",
+        "arrangement": "Hybrid",
+        "officeDaysPerWeek": 3,
         "summary": "Build and improve cloud platforms with our infrastructure team."
       },
       {
         "title": "Security Analyst",
         "location": "Surabaya",
         "team": "Cybersecurity",
+        "arrangement": "On-site",
         "summary": "Help our security team monitor and respond to threats."
       },
       {
         "title": "Data Engineer",
         "location": "Singapore",
         "team": "Data & AI",
+        "arrangement": "Remote",
         "summary": "Create reliable data pipelines and platforms with our data team."
       }
     ]
