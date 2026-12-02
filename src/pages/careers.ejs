@@ -32,6 +32,7 @@
         <h3><%= role.title %></h3>
         <p><strong><%= careers.openRoles.locationLabel %>:</strong> <%= role.location %></p>
         <p><strong><%= careers.openRoles.teamLabel %>:</strong> <%= role.team %></p>
+        <p><strong><%= careers.openRoles.arrangementLabel %>:</strong> <%= role.arrangement %><% if (role.arrangement === 'Hybrid') { %>, <%= role.officeDaysPerWeek %> <%= role.officeDaysPerWeek === 1 ? careers.openRoles.officeDaySingular : careers.openRoles.officeDayPlural %><% } %></p>
         <p><%= role.summary %></p>
       </article>
       <% }) %>

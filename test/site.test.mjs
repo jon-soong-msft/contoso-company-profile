@@ -36,17 +36,42 @@ test('Careers page describes benefits, open roles and how to apply', () => {
     assert.ok(page.includes(`<h3>${benefit}</h3>`));
   }
   assert.match(page, /<h2>Open roles<\/h2>/);
-  for (const [title, location, team] of [
-    ['Cloud Engineer', 'Kuala Lumpur', 'Cloud &amp; Infrastructure'],
-    ['Security Analyst', 'Surabaya', 'Cybersecurity'],
-    ['Data Engineer', 'Singapore', 'Data &amp; AI']
+  for (const [title, location, team, arrangement] of [
+    ['Cloud Engineer', 'Kuala Lumpur', 'Cloud &amp; Infrastructure', 'Hybrid, 3 office days per week'],
+    ['Security Analyst', 'Surabaya', 'Cybersecurity', 'On-site'],
+    ['Data Engineer', 'Singapore', 'Data &amp; AI', 'Remote']
   ]) {
     const card = page.match(new RegExp(`<article class="card">\\s*<h3>${title}</h3>[\\s\\S]*?</article>`))?.[0];
     assert.ok(card, `missing role: ${title}`);
     assert.ok(card.includes(`<strong>Location:</strong> ${location}`));
     assert.ok(card.includes(`<strong>Team:</strong> ${team}`));
+    assert.ok(card.includes(`<p><strong>Work arrangement:</strong> ${arrangement}</p>`));
+    assert.equal((card.match(/<strong>Work arrangement:<\/strong>/g) || []).length, 1);
   }
   assert.match(page, /<a class="btn btn-light" href="mailto:careers@contoso\.com">[^<]+<\/a>/);
+});
+
+test('Careers roles have valid work arrangements and office days', async () => {
+  const careers = JSON.parse(await readFile('src/data/careers.json', 'utf8'));
+  for (const role of careers.openRoles.roles) {
+    assert.ok(['On-site', 'Hybrid', 'Remote'].includes(role.arrangement), `${role.title}: invalid arrangement`);
+    if (role.arrangement === 'Hybrid') {
+      assert.ok(Number.isInteger(role.officeDaysPerWeek) && role.officeDaysPerWeek >= 1 && role.officeDaysPerWeek <= 4,
+        `${role.title}: Hybrid office days must be an integer from 1 to 4`);
+    } else {
+      assert.ok(!Object.hasOwn(role, 'officeDaysPerWeek'), `${role.title}: non-Hybrid roles must not have office days`);
+    }
+  }
+});
+
+test('Careers Hybrid roles use singular office-day wording', async () => {
+  const site = JSON.parse(await readFile('src/data/site.json', 'utf8'));
+  const careers = JSON.parse(await readFile('src/data/careers.json', 'utf8'));
+  careers.openRoles.roles[0].officeDaysPerWeek = 1;
+  const rendered = await ejs.renderFile('src/pages/careers.ejs', {
+    site, careers, page: 'careers', buildDate: '2026-01-01'
+  });
+  assert.ok(rendered.includes('<p><strong>Work arrangement:</strong> Hybrid, 1 office day per week</p>'));
 });
 
 test('current company locations are Kuala Lumpur and historical Jakarta references remain intact', async () => {
@@ -74,11 +99,14 @@ test('Careers content is escaped when rendered', async () => {
   const site = JSON.parse(await readFile('src/data/site.json', 'utf8'));
   const careers = JSON.parse(await readFile('src/data/careers.json', 'utf8'));
   careers.openRoles.roles[0].title = '<script>alert("test")</script>';
+  careers.openRoles.roles[0].arrangement = '<img src=x onerror=alert("arrangement")>';
   const rendered = await ejs.renderFile('src/pages/careers.ejs', {
     site, careers, page: 'careers', buildDate: '2026-01-01'
   });
   assert.ok(rendered.includes('&lt;script&gt;alert(&#34;test&#34;)&lt;/script&gt;'));
   assert.ok(!rendered.includes('<script>alert("test")</script>'));
+  assert.ok(rendered.includes('&lt;img src=x onerror=alert(&#34;arrangement&#34;)&gt;'));
+  assert.ok(!rendered.includes('<img src=x onerror=alert("arrangement")>'));
 });
 
 test('every page has a title and exactly one h1', () => {
